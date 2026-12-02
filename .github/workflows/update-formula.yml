@@ -1,0 +1,92 @@
+name: update formula
+
+# Sets a formula to one release. noddi-backend-api's ncli-binary-publish
+# workflow attaches the binaries to a navio-cli-<version> release here, then
+# its release-publish step sends repository_dispatch update-formula with
+# client_payload { formula, tag }. A manual run takes the same two inputs.
+# Everything it reads is public, so the job needs only this repository's token.
+
+on:
+  repository_dispatch:
+    types:
+      - update-formula
+  workflow_dispatch:
+    inputs:
+      formula:
+        description: "Formula to update"
+        required: true
+        type: choice
+        options:
+          - noddi
+          - dekkfix
+      tag:
+        description: "Release tag, for example navio-cli-0.3.0"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-formula
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Resolve inputs
+        id: resolve
+        env:
+          FORMULA: ${{ inputs.formula || github.event.client_payload.formula }}
+          TAG: ${{ inputs.tag || github.event.client_payload.tag }}
+        run: |
+          set -euo pipefail
+          case "$FORMULA" in
+            noddi|dekkfix) ;;
+            *) echo "::error::Unknown formula: '${FORMULA}'"; exit 1 ;;
+          esac
+          case "$TAG" in
+            navio-cli-[0-9]*) ;;
+            *) echo "::error::Unexpected tag: '${TAG}'"; exit 1 ;;
+          esac
+          echo "formula=${FORMULA}" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: true
+
+      - name: Rewrite version and checksums
+        env:
+          FORMULA: ${{ steps.resolve.outputs.formula }}
+          TAG: ${{ steps.resolve.outputs.tag }}
+        run: |
+          set -euo pipefail
+          # The release assets can land a little after the dispatch.
+          for attempt in 1 2 3 4 5 6; do
+            if python3 scripts/update_formula.py "$FORMULA" "$TAG"; then
+              exit 0
+            fi
+            echo "Attempt ${attempt} failed; retrying in 30s."
+            sleep 30
+          done
+          exit 1
+
+      - name: Commit and push
+        env:
+          FORMULA: ${{ steps.resolve.outputs.formula }}
+          TAG: ${{ steps.resolve.outputs.tag }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- "Formula/${FORMULA}.rb"; then
+            echo "Formula/${FORMULA}.rb is already at ${TAG}."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "Formula/${FORMULA}.rb"
+          git commit -m "chore(${FORMULA}): update to ${TAG#navio-cli-}"
+          git pull --rebase
+          git push
