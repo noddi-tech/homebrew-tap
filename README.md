@@ -1,7 +1,7 @@
 # 🚗 Noddi & Dekkfix in your terminal
 
 Book a tire change, check your tire hotel or move a visit, without opening a
-browser. This is the public Homebrew tap for the **`noddi`** and **`dekkfix`**
+browser. This is the public Homebrew tap for the **`noddi`**, **`dekkfix`** and **`navio`**
 commands. No GitHub account needed. ✨
 
 ## 📦 Install
@@ -13,11 +13,15 @@ brew install noddi-tech/tap/noddi
 brew install noddi-tech/tap/dekkfix   # if you are a Dekkfix customer
 ```
 
+👷 Working at Navio or a partner? `brew install noddi-tech/tap/navio` gives
+you the `navio` command, with the same commands plus staff tools.
+
 **🪟 Windows (Scoop)**
 
 ```powershell
 scoop bucket add noddi https://github.com/noddi-tech/scoop-bucket
 scoop install noddi/noddi
+scoop install noddi/navio   # Navio staff and partners
 ```
 
 **🐧 Debian and Ubuntu (apt)**
@@ -28,7 +32,7 @@ curl -fsSL https://europe-north1-apt.pkg.dev/doc/repo-signing-key.gpg \
 echo 'deb [signed-by=/usr/share/keyrings/noddi-apt.gpg] https://europe-north1-apt.pkg.dev/projects/noddi-prod apt-public-en1 main' \
   | sudo tee /etc/apt/sources.list.d/noddi.list
 sudo apt-get update
-sudo apt-get install -y noddi
+sudo apt-get install -y noddi   # or dekkfix, or navio
 ```
 
 ## 🔐 Sign in

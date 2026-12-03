@@ -17,6 +17,7 @@ on:
         required: true
         type: choice
         options:
+          - navio
           - noddi
           - dekkfix
       tag:
@@ -44,7 +45,7 @@ jobs:
         run: |
           set -euo pipefail
           case "$FORMULA" in
-            noddi|dekkfix) ;;
+            navio|noddi|dekkfix) ;;
             *) echo "::error::Unknown formula: '${FORMULA}'"; exit 1 ;;
           esac
           case "$TAG" in
