@@ -12,7 +12,7 @@ import re
 import sys
 import urllib.request
 
-REPOSITORY = "noddi-tech/homebrew-cli"
+REPOSITORY = "noddi-tech/homebrew-tap"
 TAG_PREFIX = "navio-cli-"
 TARGETS = ("darwin-arm64", "darwin-x86_64", "linux-x86_64")
 

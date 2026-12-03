@@ -7,16 +7,16 @@
 # update-formula workflow rewrites version and checksums on each release.
 class Noddi < Formula
   desc "Command-line client for Noddi bookings"
-  homepage "https://github.com/noddi-tech/homebrew-cli"
+  homepage "https://github.com/noddi-tech/homebrew-tap"
   version "0.0.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/noddi-tech/homebrew-cli/releases/download/navio-cli-#{version}/noddi-#{version}-darwin-arm64"
+      url "https://github.com/noddi-tech/homebrew-tap/releases/download/navio-cli-#{version}/noddi-#{version}-darwin-arm64"
       sha256 "0000000000000000000000000000000000000000000000000000000000000000"
     end
     on_intel do
-      url "https://github.com/noddi-tech/homebrew-cli/releases/download/navio-cli-#{version}/noddi-#{version}-darwin-x86_64"
+      url "https://github.com/noddi-tech/homebrew-tap/releases/download/navio-cli-#{version}/noddi-#{version}-darwin-x86_64"
       sha256 "0000000000000000000000000000000000000000000000000000000000000000"
     end
   end
@@ -24,7 +24,7 @@ class Noddi < Formula
   # Built on Ubuntu 24.04, so glibc 2.39 is the floor.
   on_linux do
     on_intel do
-      url "https://github.com/noddi-tech/homebrew-cli/releases/download/navio-cli-#{version}/noddi-#{version}-linux-x86_64"
+      url "https://github.com/noddi-tech/homebrew-tap/releases/download/navio-cli-#{version}/noddi-#{version}-linux-x86_64"
       sha256 "0000000000000000000000000000000000000000000000000000000000000000"
     end
   end
