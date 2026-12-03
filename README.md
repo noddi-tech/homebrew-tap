@@ -18,11 +18,8 @@ you the `navio` command, with the same commands plus staff tools.
 
 **🪟 Windows (Scoop)**
 
-```powershell
-scoop bucket add noddi https://github.com/noddi-tech/scoop-bucket
-scoop install noddi/noddi
-scoop install noddi/navio   # Navio staff and partners
-```
+Install from the public Scoop bucket,
+[noddi-tech/scoop-bucket](https://github.com/noddi-tech/scoop-bucket).
 
 **🐧 Debian and Ubuntu (apt)**
 
