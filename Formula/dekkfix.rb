@@ -8,16 +8,16 @@
 class Dekkfix < Formula
   desc "Command-line client for Dekkfix bookings"
   homepage "https://github.com/noddi-tech/homebrew-tap"
-  version "0.0.0"
+  version "0.3.1"
 
   on_macos do
     on_arm do
       url "https://github.com/noddi-tech/homebrew-tap/releases/download/navio-cli-#{version}/dekkfix-#{version}-darwin-arm64"
-      sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+      sha256 "0d9caaeca69480daef8ac3dbb5b3337be72c64acf0d2dd91b7f5b4c4f8fc631d"
     end
     on_intel do
       url "https://github.com/noddi-tech/homebrew-tap/releases/download/navio-cli-#{version}/dekkfix-#{version}-darwin-x86_64"
-      sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+      sha256 "cc55d94781ec5a7ce61dc796249dd3fe7640c37dd5712db2c8f2aaed92ab2961"
     end
   end
 
@@ -25,7 +25,7 @@ class Dekkfix < Formula
   on_linux do
     on_intel do
       url "https://github.com/noddi-tech/homebrew-tap/releases/download/navio-cli-#{version}/dekkfix-#{version}-linux-x86_64"
-      sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+      sha256 "b6d6a7b4c5151330e62f67d3613b56b9e9c44b1058ce8d8d317fc827a200a160"
     end
   end
 
