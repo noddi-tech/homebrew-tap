@@ -7,16 +7,16 @@
 # update-formula workflow rewrites version and checksums on each release.
 class Dekkfix < Formula
   desc "Command-line client for Dekkfix bookings"
-  homepage "https://github.com/noddi-tech/homebrew-tap"
+  homepage "https://github.com/navio-tech/homebrew-tap"
   version "0.4.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/noddi-tech/homebrew-tap/releases/download/navio-cli-#{version}/dekkfix-#{version}-darwin-arm64"
+      url "https://github.com/navio-tech/homebrew-tap/releases/download/navio-cli-#{version}/dekkfix-#{version}-darwin-arm64"
       sha256 "999c131abade0c4e9754f6e44ded805f669c286844040e009ac4b0a895d02ac6"
     end
     on_intel do
-      url "https://github.com/noddi-tech/homebrew-tap/releases/download/navio-cli-#{version}/dekkfix-#{version}-darwin-x86_64"
+      url "https://github.com/navio-tech/homebrew-tap/releases/download/navio-cli-#{version}/dekkfix-#{version}-darwin-x86_64"
       sha256 "6b28d74fc345648117022de58a8482792ef2d2cd3dffe45faff0ce0ada066209"
     end
   end
@@ -24,7 +24,7 @@ class Dekkfix < Formula
   # Built on Ubuntu 24.04, so glibc 2.39 is the floor.
   on_linux do
     on_intel do
-      url "https://github.com/noddi-tech/homebrew-tap/releases/download/navio-cli-#{version}/dekkfix-#{version}-linux-x86_64"
+      url "https://github.com/navio-tech/homebrew-tap/releases/download/navio-cli-#{version}/dekkfix-#{version}-linux-x86_64"
       sha256 "e99ebbd341bc6e605b2365d61793242f569c08547d94d507432566067bc13c1e"
     end
   end

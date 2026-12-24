@@ -9,17 +9,17 @@ commands. No GitHub account needed. ✨
 **🍺 macOS and Linux (Homebrew)**
 
 ```bash
-brew install noddi-tech/tap/noddi
-brew install noddi-tech/tap/dekkfix   # if you are a Dekkfix customer
+brew install navio-tech/tap/noddi
+brew install navio-tech/tap/dekkfix   # if you are a Dekkfix customer
 ```
 
-👷 Working at Navio or a partner? `brew install noddi-tech/tap/navio` gives
+👷 Working at Navio or a partner? `brew install navio-tech/tap/navio` gives
 you the `navio` command, with the same commands plus staff tools.
 
 **🪟 Windows (Scoop)**
 
 Install from the public Scoop bucket,
-[noddi-tech/scoop-bucket](https://github.com/noddi-tech/scoop-bucket).
+[navio-tech/scoop-bucket](https://github.com/navio-tech/scoop-bucket).
 
 **🐧 Debian and Ubuntu (apt)**
 
